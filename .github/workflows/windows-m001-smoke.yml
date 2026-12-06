@@ -1,0 +1,17 @@
+name: Windows M001 smoke tests
+
+on:
+  push:
+    branches: [main, "audit/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  windows-smoke:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Run M001 bootstrap and diagnostics tests
+        shell: pwsh
+        run: ./windows/Test-UNKNXWN-Bootstrap.ps1
